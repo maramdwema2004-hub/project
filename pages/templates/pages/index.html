@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home Page</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f0f2f5;
+            text-align: center;
+        }
+
+        h1 {
+            color: #234567;
+        }
+
+        .student {
+            background-color: white;
+            width: 350px;
+            margin: 30px auto;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 10px #cccccc;
+        }
+
+        img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        p {
+            font-size: 18px;
+            color: #333333;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Student Information</h1>
+
+    {% for student in students %}
+
+    <div class="student">
+
+        {% if student.photo %}
+            <img src="{{ student.photo.url }}">
+        {% endif %}
+
+        <h2>{{ student.full_name }}</h2>
+
+        <p>University ID: {{ student.university_id }}</p>
+        <p>Age: {{ student.age }}</p>
+        <p>Date of Birth: {{ student.date_of_birth }}</p>
+        <p>Address: {{ student.address }}</p>
+        <p>Salary: {{ student.salary }}</p>
+
+    </div>
+
+    {% endfor %}
+
+</body>
+</html>
